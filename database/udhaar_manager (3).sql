@@ -1,31 +1,12 @@
--- phpMyAdmin SQL Dump
--- version 5.2.1
--- https://www.phpmyadmin.net/
---
--- Host: 127.0.0.1
--- Generation Time: Oct 11, 2026 at 10:07 AM
--- Server version: 10.4.32-MariaDB
--- PHP Version: 8.2.12
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
 SET time_zone = "+00:00";
 
-
-/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
-/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
-/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
-/*!40101 SET NAMES utf8mb4 */;
-
---
 -- Database: `udhaar_manager`
---
-
 -- --------------------------------------------------------
 
---
 -- Table structure for table `admin`
---
 
 CREATE TABLE `admin` (
   `Id` int(11) NOT NULL,
@@ -35,9 +16,7 @@ CREATE TABLE `admin` (
   `mobile` varchar(15) NOT NULL DEFAULT ''
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
---
--- Dumping data for table `admin`
---
+-- Insert data for table `admin`
 
 INSERT INTO `admin` (`Id`, `username`, `password`, `shop_name`, `mobile`) VALUES
 (1, 'Jay Bhavsar', '$2y$10$lw85lcDGNLcIVqAcKmnIPu8LOzuklBG32luvyr5jwpOOW4ntyyKoW', 'Jay General Store', '9824665280'),
@@ -45,9 +24,7 @@ INSERT INTO `admin` (`Id`, `username`, `password`, `shop_name`, `mobile`) VALUES
 
 -- --------------------------------------------------------
 
---
 -- Table structure for table `credit`
---
 
 CREATE TABLE `credit` (
   `id` int(11) NOT NULL,
@@ -57,9 +34,8 @@ CREATE TABLE `credit` (
   `description` varchar(200) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
---
--- Dumping data for table `credit`
---
+
+-- Insert data for table `credit`
 
 INSERT INTO `credit` (`id`, `customer_id`, `amount`, `credit_date`, `description`) VALUES
 (7, 16, 500.00, '2026-10-01', '5 kg Rice'),
@@ -72,11 +48,9 @@ INSERT INTO `credit` (`id`, `customer_id`, `amount`, `credit_date`, `description
 (16, 22, 3000.00, '2026-10-10', 'All Groceries'),
 (17, 24, 310.00, '2026-09-21', 'Packets of Snacks');
 
--- --------------------------------------------------------
+------------------------------------------------------------
 
---
 -- Table structure for table `customer`
---
 
 CREATE TABLE `customer` (
   `id` int(11) NOT NULL,
@@ -87,9 +61,8 @@ CREATE TABLE `customer` (
   `created_at` date NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
---
--- Dumping data for table `customer`
---
+
+-- Insert data for table `customer`
 
 INSERT INTO `customer` (`id`, `admin_id`, `name`, `mobile`, `address`, `created_at`) VALUES
 (9, 3, 'Jay Bhavsar', '9824665280', 'Palanpur', '2026-10-03'),
