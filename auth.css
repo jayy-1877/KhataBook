@@ -1,0 +1,281 @@
+
+
+body.auth-body::before,
+body.auth-body::after {
+    content: "";
+    position: fixed;
+    z-index: 0;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+}
+
+body.auth-body::before {
+    width: 380px;
+    height: 380px;
+    top: -120px;
+    left: -100px;
+    background: rgba(8, 120, 237, 0.35);
+    animation: blobA 14s ease-in-out infinite alternate;
+}
+
+body.auth-body::after {
+    width: 420px;
+    height: 420px;
+    bottom: -160px;
+    right: -120px;
+    background: rgba(109, 40, 217, 0.30);
+    animation: blobB 17s ease-in-out infinite alternate;
+}
+
+@keyframes blobA { to { transform: translate(120px, 90px) scale(1.15); } }
+@keyframes blobB { to { transform: translate(-110px, -70px) scale(1.1); } }
+
+/* ---------- floating rupee symbols ---------- */
+.floaters {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.floaters span {
+    position: absolute;
+    bottom: -90px;
+    color: rgba(255, 255, 255, 0.13);
+    font-weight: 800;
+    animation: rise linear infinite;
+}
+
+.floaters span:nth-child(1) { left: 6%;  font-size: 54px; animation-duration: 19s; animation-delay: 0s; }
+.floaters span:nth-child(2) { left: 22%; font-size: 90px; animation-duration: 26s; animation-delay: 4s; }
+.floaters span:nth-child(3) { left: 40%; font-size: 40px; animation-duration: 21s; animation-delay: 9s; }
+.floaters span:nth-child(4) { left: 62%; font-size: 76px; animation-duration: 28s; animation-delay: 2s; }
+.floaters span:nth-child(5) { left: 80%; font-size: 48px; animation-duration: 20s; animation-delay: 7s; }
+.floaters span:nth-child(6) { left: 92%; font-size: 64px; animation-duration: 24s; animation-delay: 12s; }
+
+@keyframes rise {
+    0%   { transform: translateY(0) rotate(0deg);        opacity: 0; }
+    10%  { opacity: 1; }
+    90%  { opacity: 1; }
+    100% { transform: translateY(-120vh) rotate(28deg);  opacity: 0; }
+}
+
+/* ---------- the card: slide in ---------- */
+body.auth-body .box {
+    z-index: 1;
+    animation: cardIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes cardIn {
+    from { opacity: 0; transform: translateY(26px) scale(0.98); }
+    to   { opacity: 1; transform: none; }
+}
+
+/* ---------- blue panel: new look ---------- */
+.box::before {
+    content: "" !important;
+    z-index: 0;
+    background-image: linear-gradient(160deg, #0878ed 0%, #1555d1 55%, #3b2fd0 100%) !important;
+    background-repeat: no-repeat !important;
+    background-size: cover !important;
+    background-position: center !important;
+}
+
+/* drifting circles (sit between the blue and the content) */
+.box::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 40%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+    background-image:
+        radial-gradient(circle, rgba(255, 255, 255, 0.16) 0 58px, transparent 59px),
+        radial-gradient(circle, rgba(255, 255, 255, 0.11) 0 85px, transparent 86px),
+        radial-gradient(circle, rgba(255, 255, 255, 0.09) 0 40px, transparent 41px);
+    background-size: 120px 120px, 180px 180px, 90px 90px;
+    background-repeat: no-repeat;
+    background-position: 8% 88%, 110% 6%, 92% 70%;
+    animation: drift 6s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+    to { background-position: 16% 74%, 100% 16%, 82% 58%; }
+}
+
+/* the brand content */
+.brand-panel {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 40%;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 34px 22px;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+    pointer-events: none;
+}
+
+.brand-logo {
+    position: relative;
+    width: 76px;
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.brand-logo img { width: 38px; height: 38px; }
+
+.brand-logo::before,
+.brand-logo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.45);
+    animation: pulse 2.6s ease-out infinite;
+}
+
+.brand-logo::after { animation-delay: 1.3s; }
+
+@keyframes pulse {
+    from { transform: scale(1);   opacity: 0.7; }
+    to   { transform: scale(1.9); opacity: 0; }
+}
+
+.brand-name {
+    margin-top: 18px;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    background: linear-gradient(90deg, #ffffff 0%, #bfe0ff 40%, #ffffff 80%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    animation: shimmer 4s linear infinite;
+}
+
+@keyframes shimmer { to { background-position: 200% center; } }
+
+.brand-tag {
+    margin-top: 6px;
+    font-size: 13px;
+    opacity: 0.85;
+    letter-spacing: 0.3px;
+}
+
+.brand-features {
+    list-style: none;
+    margin: 30px 0 0;
+    padding: 0;
+    width: 100%;
+    max-width: 230px;
+    text-align: left;
+}
+
+.brand-features li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 10px;
+    padding: 11px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.10);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    animation: slideIn 0.6s ease both, glow 6s ease-in-out infinite;
+}
+
+.brand-features li:nth-child(1) { animation-delay: 0.5s, 2s; }
+.brand-features li:nth-child(2) { animation-delay: 0.9s, 4s; }
+.brand-features li:nth-child(3) { animation-delay: 1.3s, 6s; }
+
+/* round green tick */
+.brand-features li::before {
+    content: "";
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 14px 14px no-repeat,
+        rgba(16, 185, 129, 0.95);
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(-24px); }
+    to   { opacity: 1; transform: none; }
+}
+
+@keyframes glow {
+    0%, 33%, 100% { background: rgba(255, 255, 255, 0.10); transform: none; }
+    8%            { background: rgba(255, 255, 255, 0.26); transform: translateX(5px); }
+}
+
+/* ---------- login / register button: shine on hover ---------- */
+.box button[type="submit"] {
+    position: relative;
+    overflow: hidden;
+}
+
+.box button[type="submit"]::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -80%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+    transform: skewX(-20deg);
+    pointer-events: none;
+}
+
+.box button[type="submit"]:hover::after {
+    animation: shine 0.8s ease;
+}
+
+@keyframes shine { to { left: 140%; } }
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 850px) {
+    .box::after { width: 38%; }
+    .brand-panel { width: 38%; padding: 26px 12px; }
+    .brand-logo { width: 64px; height: 64px; }
+    .brand-logo img { width: 32px; height: 32px; }
+    .brand-name { font-size: 21px; }
+    .brand-features { max-width: 190px; margin-top: 22px; }
+    .brand-features li { font-size: 12px; padding: 9px 10px; gap: 9px; }
+}
+
+@media (max-width: 700px) {
+    .box::after { width: 100%; height: 170px; background-position: 6% 70%, 108% 0%, 90% 90%; }
+    .brand-panel { width: 100%; height: 170px; padding: 0 20px; flex-direction: row; justify-content: center; gap: 14px; }
+    .brand-logo { flex-shrink: 0; width: 54px; height: 54px; }
+    .brand-logo img { width: 28px; height: 28px; }
+    .brand-name { margin: 0; font-size: 22px; }
+    .brand-tag, .brand-features { display: none; }
+}
+
+@media (max-width: 500px) {
+    .box::after { height: 155px; }
+    .brand-panel { height: 155px; }
+    .brand-name { font-size: 20px; }
+}
