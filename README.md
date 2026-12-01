@@ -11,16 +11,6 @@ A simple web app to manage **udhaar (credit)** records of a small shop. Add cust
 - Dashboard with totals and top dues
 - Reports with filters and CSV export
 
-## Screenshots
-
-| Dashboard | Customers |
-|---|---|
-| ![Dashboard](docs/screenshots/03-dashboard.jpg) | ![Customers](docs/screenshots/04-customers.jpg) |
-
-| Ledger | Reports |
-|---|---|
-| ![Ledger](docs/screenshots/07-customer-ledger.jpg) | ![Reports](docs/screenshots/10-reports.jpg) |
-
 ## Tech Stack
 
 PHP, MySQL, JavaScript, HTML, CSS (runs on XAMPP)
